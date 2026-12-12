@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Desktop Friend</title>
+<meta name="description" content="Privacy policy for Desktop Friend by HiLee Studio. Desktop Friend collects no personal data and runs locally on your PC.">
+<style>
+  :root {
+    --bg: #fff7fa;
+    --surface: #ffffff;
+    --border: #f2d5e0;
+    --accent: #d95a88;
+    --accent-soft: #fde8f0;
+    --ink: #422833;
+    --soft: #7f5969;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #fff0f6 0%, #f9dce9 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 20px 30px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .brand { font-weight: 700; font-size: 14px; color: var(--accent); letter-spacing: 0.03em; text-transform: uppercase; }
+  h1 { margin: 8px 0 4px; font-size: 32px; line-height: 1.2; }
+  .meta { margin: 0; color: var(--soft); font-size: 14px; }
+  main { padding: 32px 20px 56px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .card-label { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+  .card-lead { margin: 0 0 14px; font-size: 17px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .grid li { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; }
+  .grid strong { display: block; font-size: 14px; color: var(--ink); }
+  .grid span { font-size: 12.5px; color: var(--soft); }
+  h2 { margin: 28px 0 8px; font-size: 19px; color: var(--accent); }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  code { background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  a { color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 20px; font-size: 13px; color: var(--soft); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <a class="brand" href="./" style="text-decoration:none;">HiLee Studio</a>
+      <a href="./" style="font-size:13.5px;font-weight:600;text-decoration:none;">← Desktop Friend</a>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Desktop Friend for Windows · Effective December 12, 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="Summary">
+    <p class="card-label">The short version</p>
+    <p class="card-lead">Desktop Friend does not collect, store, or transmit any personal data.</p>
+    <ul class="grid">
+      <li><strong>No data collected</strong><span>Nothing leaves your PC</span></li>
+      <li><strong>No account needed</strong><span>No sign-up or login</span></li>
+      <li><strong>No ads or tracking</strong><span>Zero analytics or telemetry</span></li>
+      <li><strong>Runs locally</strong><span>Your pet stays on your device</span></li>
+    </ul>
+  </section>
+
+  <h2>What the app checks locally, and why</h2>
+  <p>Your desktop companion reacts to what you are doing — studying when you work, wearing 3D glasses when a video plays, dancing to music, and putting on a night cap late at night. To do this, Desktop Friend reads a few local Windows signals every couple of seconds while visible:</p>
+  <ul>
+    <li>the name of the active foreground app (e.g. a code editor, browser, or meeting app);</li>
+    <li>Windows' microphone-in-use indicator so the pet sits quietly during meetings (Desktop Friend never accesses, records, or listens to your microphone);</li>
+    <li>active audio session app names and window titles so it can tell music apart from video (Desktop Friend never records or reads audio);</li>
+    <li>time since last keyboard or mouse activity, battery/CPU/memory status for optional health and system reminders, and local time of day.</li>
+  </ul>
+  <p>These checks happen strictly in memory on your PC and are immediately discarded. They are never logged, saved, or sent anywhere.</p>
+
+  <h2>What is saved on your PC</h2>
+  <ul>
+    <li><strong>Your settings</strong> (chosen character, size, reminders, language) in <code>%LocalAppData%\HiLeeStudio\DesktopFriend\settings.json</code>.</li>
+    <li><strong>A local error log</strong> (<code>error.log</code>) if an unexpected error occurs. It stays on your PC and is never uploaded.</li>
+    <li><strong>Bonus wallpapers</strong> (for Legends Pack owners) copied to <code>%LocalAppData%\HiLeeStudio\DesktopFriend\wallpapers\</code> only when you click <em>Set as wallpaper</em>.</li>
+  </ul>
+
+  <h2>Microsoft Store &amp; In-App Purchases</h2>
+  <p>Optional character packs (Cozy Pack and Legends Pack) are purchased and licensed directly through the Microsoft Store using Windows' built-in Store APIs. HiLee Studio never sees or stores your payment details or Microsoft account information.</p>
+
+  <h2>External links</h2>
+  <p>Clicking <em>Privacy Policy</em> in the About window opens this page in your default web browser.</p>
+
+  <h2>Children</h2>
+  <p>Desktop Friend collects no personal information from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy is updated, the revised version will be posted on this page with a new effective date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy? Email <a href="mailto:hileestudio.labs@gmail.com">hileestudio.labs@gmail.com</a>.</p>
+</main>
+
+<footer>
+  © 2026 HiLee Studio · <a href="mailto:hileestudio.labs@gmail.com">hileestudio.labs@gmail.com</a>
+</footer>
+</body>
+</html>

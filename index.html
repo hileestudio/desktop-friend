@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Friend · HiLee Studio</title>
+<meta name="description" content="Cute hand-drawn desktop companions for Windows. They study, watch movies, dance to music, remind you to stretch and hydrate, and brighten your taskbar all day.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root {
+    --bg: #fff7fa;
+    --surface: #ffffff;
+    --border: #f2d5e0;
+    --accent: #e06b94;
+    --accent-dark: #c44a75;
+    --accent-soft: #fde8f0;
+    --vip: #6d32ad;
+    --vip-soft: #f2e8ff;
+    --mint: #237846;
+    --mint-soft: #e5f6ec;
+    --ink: #422833;
+    --soft: #7f5969;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: var(--accent-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+  header {
+    background: linear-gradient(135deg, #fff1f7 0%, #fbdce9 55%, #f4e6ff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0 54px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  nav { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid var(--border);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 22px; font-size: 16px; color: var(--soft); max-width: 500px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 14.5px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-secondary { background: #fff; color: var(--accent-dark); border: 1px solid var(--border); }
+
+  .hero-cast {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .hero-cast figure {
+    margin: 0;
+    background: rgba(255,255,255,0.82);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    text-align: center;
+  }
+  .hero-cast img { width: 108px; height: 108px; object-fit: contain; }
+  .hero-cast figcaption { font-size: 13px; font-weight: 700; margin-top: 4px; }
+
+  section { padding: 48px 0 8px; }
+  h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.01em; }
+  .sub { margin: 0 0 24px; color: var(--soft); font-size: 15px; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+  .feat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 18px 20px;
+    text-align: center;
+  }
+  .feat img { width: 108px; height: 108px; object-fit: contain; margin-bottom: 8px; }
+  .feat h3 { margin: 0 0 6px; font-size: 16px; color: var(--accent-dark); }
+  .feat p { margin: 0; font-size: 13.5px; color: var(--soft); }
+
+  .moments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .moment {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .moment img { width: 88px; height: 88px; object-fit: contain; }
+  .moment span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+
+  .tier-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 26px 0 14px;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-free { background: var(--mint-soft); color: var(--mint); }
+  .badge-cozy { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-legends { background: var(--vip-soft); color: var(--vip); }
+
+  .roster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 14px;
+  }
+  .char-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 12px 14px;
+    text-align: center;
+  }
+  .char-card img { width: 92px; height: 92px; object-fit: contain; }
+  .char-card strong { display: block; margin-top: 6px; font-size: 15px; }
+  .char-card span { display: block; font-size: 12px; color: var(--soft); margin-top: 2px; }
+
+  .showtime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .show-card {
+    background: linear-gradient(180deg, #fff 0%, #faf3ff 100%);
+    border: 1px solid #dcc4f2;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .show-card img { width: 100%; aspect-ratio: 10 / 7; object-fit: cover; display: block; }
+  .show-card .body { padding: 14px 16px 16px; }
+  .show-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--vip); }
+  .show-card p { margin: 0; font-size: 13px; color: var(--soft); }
+
+  footer {
+    margin-top: 56px;
+    border-top: 1px solid var(--border);
+    padding: 24px 0 36px;
+    font-size: 13.5px;
+    color: var(--soft);
+  }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="./"><img src="img/favicon.png" alt="">HiLee Studio</a>
+      <nav>
+        <a href="#friends">Friends</a>
+        <a href="#showtime">Showtime</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div>
+        <span class="pill">Windows 10 &amp; 11 · Free to download</span>
+        <h1>Desktop Friend</h1>
+        <p>Hand-drawn little companions who live right on your taskbar — studying and attending meetings with you, watching movies, dancing to music, and reminding you to stretch and hydrate.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.microsoft.com/detail/PASTE_APP_STORE_ID" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M1 1h6.5v6.5H1V1zm7.5 0H15v6.5H8.5V1zM1 8.5h6.5V15H1V8.5zm7.5 0H15V15H8.5V8.5z"/>
+            </svg>
+            Download on Microsoft Store
+          </a>
+          <a class="btn btn-secondary" href="#friends">Meet the 10 Friends</a>
+        </div>
+      </div>
+
+      <div class="hero-cast">
+        <figure><img src="img/mochi.png" alt="Mochi"><figcaption>Mochi</figcaption></figure>
+        <figure><img src="img/dragon.png" alt="Jade Dragon"><figcaption>Jade Dragon</figcaption></figure>
+        <figure><img src="img/ninja.png" alt="Ninja"><figcaption>Ninja</figcaption></figure>
+        <figure><img src="img/panda.png" alt="Panda"><figcaption>Panda</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>A cozy companion that reacts to your day</h2>
+    <p class="sub">Lightweight, click-through when needed, 100% private and offline on your PC.</p>
+    <div class="features">
+      <div class="feat">
+        <img src="img/life-focus.png" alt="Studying at desk">
+        <h3>Studies with you</h3>
+        <p>Sits at a cozy study desk with a warm lamp while you work or focus on Pomodoro sessions.</p>
+      </div>
+      <div class="feat">
+        <img src="img/life-meeting.png" alt="Quiet during meetings">
+        <h3>Quiet in meetings</h3>
+        <p>Puts on a headset behind a mini laptop when your mic is active, and hides automatically in fullscreen.</p>
+      </div>
+      <div class="feat">
+        <img src="img/life-watchtv.png" alt="Movie night with popcorn">
+        <h3>Movie night &amp; music</h3>
+        <p>Grabs 3D glasses and popcorn when a video plays, or dances beside a boombox when music plays.</p>
+      </div>
+      <div class="feat">
+        <img src="img/life-onsen.png" alt="Unique daily quirks">
+        <h3>Signature daily quirks</h3>
+        <p>Every friend has its own adorable habit — Onsen baths, rainbow bubbles, bamboo flutes, and dragonfire.</p>
+      </div>
+    </div>
+
+    <div class="moments">
+      <div class="moment"><img src="img/life-focus.png" alt="Focus desk"><span>Study &amp; Focus</span></div>
+      <div class="moment"><img src="img/life-meeting.png" alt="In meeting"><span>Meeting Mode</span></div>
+      <div class="moment"><img src="img/life-watchtv.png" alt="Watch TV"><span>Movie Night</span></div>
+      <div class="moment"><img src="img/life-snack.png" alt="Snack time"><span>Snack Break</span></div>
+      <div class="moment"><img src="img/life-onsen.png" alt="Onsen soak"><span>Onsen Quirk</span></div>
+      <div class="moment"><img src="img/life-bubbles.png" alt="Rainbow bubbles"><span>Rainbow Bubbles</span></div>
+    </div>
+  </section>
+
+  <section id="friends">
+    <h2>Meet all 10 Friends</h2>
+    <p class="sub">Free to download with Mochi &amp; Snowman, plus two optional packs on the Microsoft Store.</p>
+
+    <div class="tier-head">
+      <span class="badge badge-free">Free · Included</span>
+    </div>
+    <div class="roster">
+      <div class="char-card"><img src="img/mochi.png" alt="Mochi"><strong>Mochi</strong><span>Squishy &amp; cheerful</span></div>
+      <div class="char-card"><img src="img/snowman.png" alt="Snowman"><strong>Snowman</strong><span>Snowfall &amp; juggling</span></div>
+    </div>
+
+    <div class="tier-head">
+      <span class="badge badge-cozy">Cozy Pack · 5 Friends + Effects + Mochi Effects</span>
+    </div>
+    <div class="roster">
+      <div class="char-card"><img src="img/cucbong.png" alt="Fluffy"><strong>Fluffy</strong><span>Rainbow soap bubbles</span></div>
+      <div class="char-card"><img src="img/capybara.png" alt="Capy"><strong>Capy</strong><span>Onsen bath &amp; yuzu</span></div>
+      <div class="char-card"><img src="img/corgi.png" alt="Corgi"><strong>Corgi</strong><span>Biscuits &amp; zoomies</span></div>
+      <div class="char-card"><img src="img/husky.png" alt="Husky"><strong>Husky</strong><span>Static sparks &amp; moon howl</span></div>
+      <div class="char-card"><img src="img/tiger.png" alt="Tiger"><strong>Tiger</strong><span>Kung-Fu wind swirls</span></div>
+    </div>
+
+    <div class="tier-head" id="showtime">
+      <span class="badge badge-legends">Legends Pack · 3 VIP Friends + Showtime + 3 HD Wallpapers</span>
+    </div>
+    <div class="showtime-grid">
+      <div class="show-card">
+        <img src="img/showtime-dragon.png" alt="Jade Dragon Showtime">
+        <div class="body">
+          <h3>Jade Dragon · Golden Ember Flight</h3>
+          <p>Soars across the top of your screen breathing lightning-wrapped dragonfire with shimmering golden glitter rain.</p>
+        </div>
+      </div>
+      <div class="show-card">
+        <img src="img/showtime-ninja.png" alt="Ninja Showtime">
+        <div class="body">
+          <h3>Ninja · Sakura Blade Slash</h3>
+          <p>Dashes through a full-screen cherry blossom storm leaving shadow afterimages and slicing flying fruit cleanly in half.</p>
+        </div>
+      </div>
+      <div class="show-card">
+        <img src="img/showtime-panda.png" alt="Panda Showtime">
+        <div class="body">
+          <h3>Panda · Bamboo Forest Roll</h3>
+          <p>Spins into a high-speed panda ball rolling across a lush bamboo grove along your taskbar as leaves burst into the air.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 HiLee Studio · Desktop Friend for Windows</span>
+    <span><a href="privacy.html">Privacy Policy</a> · <a href="mailto:hileestudio.labs@gmail.com">hileestudio.labs@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
